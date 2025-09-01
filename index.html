@@ -1,71 +1,110 @@
 <!DOCTYPE html>
 <html>
-
 <head>
     <meta charset='utf-8'>
     <meta http-equiv='X-UA-Compatible' content='IE=edge'>
     <title>Weather App Page</title>
     <meta name='viewport' content='width=device-width, initial-scale=1'>
     <link rel='stylesheet' type='text/css' media='screen' href='main.css'>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
 </head>
-
 <body>
-    <div class="card">
-        <div class="search">
-            <input type="text" placeholder="Search for a city...">
-            <button><img src="assets/search.png" alt=""></button>
-        </div>
-        <div class="weather">
-            <img src="assets/rain.jpeg" class="weather-icon">
-            <h1 class="temp">22°C</h1>
-            <h2 class="city">Polokwane</h2>
-            <div class="details">
-                <div class="col">
-                    <img src="assets/humidity.png" alt="">
-                    <div>
-                        <p class="humidity">50%</p>
-                        <p>Humidity</p>
+    <main class="main-container">
+        <header class="input-container">
+            <input type="text" class="city-input" placeholder="Search a city...">
+            <button class="search-btn">
+                <span class="material-symbols-outlined">search</span>
+            </button>
+            <button class="theme-toggle-btn">
+                <span class="material-symbols-outlined">dark_mode</span>
+            </button>
+        </header>
+
+        <section class="weather-info">
+            <div class="location-date-container">
+                <div class="material-symbols-o">
+                    <span class="material-symbols-outlined">location_on</span>
+                    <h4 class="country-txt">Polokwane</h4>
+                </div>
+                <h5 class="current-date-txt regular-txt">Thurs, 28 Aug</h5>
+            </div>
+
+            <div class="weather-summary-container">
+                <img src="assets/weather/clouds.svg" alt="Weather icon" class="weather-summary-image">
+                <div class="weather-summary-info">
+                    <h1 class="temp-txt">29 °C</h1>
+                    <h3 class="condition-txt regular-txt">Clouds</h3>
+                </div>
+            </div>
+
+            <div class="weather-conditions-container">
+                <div class="condition-item">
+                    <span class="material-symbols-outlined">water_drop</span>
+                    <div class="condition-info">
+                        <h5 class="regular-txt">Humidity</h5>
+                        <h5 class="humidity-value-txt">55 %</h5>
                     </div>
                 </div>
-                <div class="col">
-                    <img src="assets/wind.png" alt="">
-                    <div>
-                        <p class="wind">15 km/h</p>
-                        <p>Wind speed</p>
+                <div class="condition-item">
+                    <span class="material-symbols-outlined">air</span>
+                    <div class="condition-info">
+                        <h5 class="regular-txt">Wind Speed</h5>
+                        <h5 class="wind-value-txt">2 M/s</h5>
                     </div>
                 </div>
             </div>
 
-        </div>
-    </div>
+            <div class="forecast-items-container">
+                <div class="forecast-item">
+                    <h5 class="forecast-item-date regular-txt">29 Aug</h5>
+                    <img src="assets/weather/drizzle.svg" alt="Forecast icon" class="forecast-item-image">
+                    <h5 class="forecast-item-temp">12 °C</h5>
+                </div>
+                <div class="forecast-item">
+                    <h5 class="forecast-item-date regular-txt">30 Aug</h5>
+                    <img src="assets/weather/drizzle.svg" alt="Forecast icon" class="forecast-item-image">
+                    <h5 class="forecast-item-temp">13 °C</h5>
+                </div>
+                <div class="forecast-item">
+                    <h5 class="forecast-item-date regular-txt">31 Aug</h5>
+                    <img src="assets/weather/drizzle.svg" alt="Forecast icon" class="forecast-item-image">
+                    <h5 class="forecast-item-temp">14 °C</h5>
+                </div>
+                <div class="forecast-item">
+                    <h5 class="forecast-item-date regular-txt">1 Sep</h5>
+                    <img src="assets/weather/drizzle.svg" alt="Forecast icon" class="forecast-item-image">
+                    <h5 class="forecast-item-temp">15 °C</h5>
+                </div>
+                <div class="forecast-item">
+                    <h5 class="forecast-item-date regular-txt">2 Sep</h5>
+                    <img src="assets/weather/drizzle.svg" alt="Forecast icon" class="forecast-item-image">
+                    <h5 class="forecast-item-temp">16 °C</h5>
+                </div>
+                <div class="forecast-item">
+                    <h5 class="forecast-item-date regular-txt">3 Sep</h5>
+                    <img src="assets/weather/drizzle.svg" alt="Forecast icon" class="forecast-item-image">
+                    <h5 class="forecast-item-temp">17 °C</h5>
+                </div>
+            </div>
+        </section>
 
+        <section class="city-not-found" style="display: none;">
+            <img src="assets/message/not-found.png" alt="City not found" class="error-404">
+            <div>
+                <h1>City Not Found</h1>
+                <h4>Find out the weather conditions of the city.</h4>
+            </div>
+        </section>
+    </main>
+    <script src='main.js' defer></script>
     <script>
-        const apikey = "8c3e1be686d9eecd665edd57befa33b8";
-        const apiurl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q=";
-
-        const searchBox = document.querySelector('.search input');
-        const searchBtn = document.querySelector('.search button');
-
-        async function checkweather(city) {
-            const response = await fetch(apiurl + city +`&appid=${apikey}`);
-            var data = await response.json();
-
-            console.log(data);
-
-            document.querySelector('.city').innerHTML = data.name;
-            document.querySelector('.temp').innerHTML = Math.round(data.main.temp) + "°C";
-            document.querySelector('.humidity').innerHTML = data.main.humidity + "%";
-            document.querySelector('.wind').innerHTML = data.wind.speed + "km/h";
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(reg => console.log('Service Worker registered'))
+                    .catch(err => console.log('Service Worker registration failed:', err));
+            });
         }
-
-        searchBtn.addEventListener("click", ()=>{
-            checkweather(searchBox.value);
-        })
-
-        checkweather('polokwane');
     </script>
 </body>
-
 </html>
